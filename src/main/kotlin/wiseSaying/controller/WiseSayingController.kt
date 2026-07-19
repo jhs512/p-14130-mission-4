@@ -26,25 +26,31 @@ class WiseSayingController(private val wiseSayingService: WiseSayingService) {
 
         val (pagedList, totalPages) = wiseSayingService.findAll(page, keywordType, keyword)
 
-        if (keywordType != null && keyword != null) {
-            println("----------------------")
-            println("검색타입 : $keywordType")
-            println("검색어 : $keyword")
-            println("----------------------")
-            println("번호 / 작가 / 명언")
-            println("----------------------")
+        val header = if (keywordType != null && keyword != null) {
+            """
+            ----------------------
+            검색타입 : $keywordType
+            검색어 : $keyword
+            ----------------------
+            번호 / 작가 / 명언
+            ----------------------
+            """.trimIndent()
         } else {
-            println("번호 / 작가 / 명언")
-            println("----------------------")
+            """
+            번호 / 작가 / 명언
+            ----------------------
+            """.trimIndent()
         }
+        println(header)
 
         pagedList.forEach {
             println("${it.id} / ${it.author} / ${it.content}")
         }
-        println("----------------------")
+
         val pageNav = (1..totalPages).joinToString(" / ") { i ->
             if (i == page) "[$i]" else "$i"
         }
+        println("----------------------")
         println("페이지 : $pageNav")
     }
 
