@@ -18,15 +18,14 @@ class FileUtil(private val dirPath: String = "db/wiseSaying") {
         lastIdFile.takeIf { it.exists() }?.readText()?.trim()?.toIntOrNull() ?: 0
 
     fun saveWiseSaying(wiseSaying: WiseSaying) {
-        val file = File("$dirPath/${wiseSaying.id}.json")
         val json = """
-            {
-              "id": ${wiseSaying.id},
-              "content": "${wiseSaying.content}",
-              "author": "${wiseSaying.author}"
-            }
+        {
+          "id": ${wiseSaying.id},
+          "content": "${wiseSaying.content}",
+          "author": "${wiseSaying.author}"
+        }
         """.trimIndent()
-        file.writeText(json)
+        File("$dirPath/${wiseSaying.id}.json").writeText(json)
     }
 
     fun loadWiseSaying(): List<WiseSaying> =
@@ -43,5 +42,18 @@ class FileUtil(private val dirPath: String = "db/wiseSaying") {
 
     fun deleteWiseSaying(id: Int) {
         File("$dirPath/$id.json").takeIf { it.exists() }?.delete()
+    }
+
+    fun buildWiseSaying(wiseSayings: List<WiseSaying>) {
+        val jsonElements = wiseSayings.joinToString(",\n") { saying ->
+            """
+            |  {
+            |    "id": ${saying.id},
+            |    "content": "${saying.content}",
+            |    "author": "${saying.author}"
+            |  }
+            """.trimMargin()
+        }
+        File("$dirPath/data.json").writeText("[\n$jsonElements\n]")
     }
 }

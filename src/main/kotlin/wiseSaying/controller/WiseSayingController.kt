@@ -83,6 +83,11 @@ class WiseSayingController(private val wiseSayingService: WiseSayingService) {
         }
     }
 
+    fun build() {
+        wiseSayingService.build()
+        println("data.json 파일의 내용이 갱신되었습니다.")
+    }
+
     private fun parseId(input: String): Int? {
         return input.substringAfter("?id=", "").toIntOrNull()
     }

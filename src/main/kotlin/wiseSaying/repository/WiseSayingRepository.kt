@@ -43,4 +43,6 @@ class WiseSayingRepository {
             fileUtil.saveWiseSaying(updated)
         }
     }
+
+    fun build() = fileUtil.buildWiseSaying(wiseSayings)
 }

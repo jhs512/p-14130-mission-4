@@ -34,4 +34,6 @@ class WiseSayingService(private val wiseSayingRepository: WiseSayingRepository) 
     fun update(id: Int, content: String, author: String) {
         wiseSayingRepository.update(id, content, author)
     }
+
+    fun build() = wiseSayingRepository.build()
 }
