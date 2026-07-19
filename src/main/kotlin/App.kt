@@ -11,7 +11,7 @@ class App(private val loadInitData: Boolean = true) {
     private val wiseSayingController = WiseSayingController(wiseSayingService)
 
     init {
-        if (loadInitData) {
+        if (loadInitData && wiseSayingRepository.findAll().isEmpty()) {
             BaseInitData(wiseSayingRepository).initialize()
         }
     }
